@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0VDRC1340T"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-0VDRC1340T');
+</script>
+<meta content="text/html;charset=utf-8" http-equiv="Content-Type">
+<meta content="utf-8" http-equiv="encoding">
+<!-- <script src="//ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script> -->
+<script src="jquery.min.js"></script>
+
+<link rel="shortcut icon" type="image/ico" href="cm_icon_star_j.png"/>
+
+<link href="select2.min.css" rel="stylesheet" />
+<script src="select2.min.js"></script>
+
+<script src="ag-grid-community.min.noStyle.js"></script>
+
+<link rel="stylesheet" href="ag-grid.css"/>
+<link rel="stylesheet" href="ag-theme-balham.min.css"/>
+<link rel="stylesheet" href="copyPaste.css"/>
+
+</head>
+
+
+<body class='bodyClass'>
+
+<a id="homeLink" style="text-decoration: none;color: inherit"><h1 style="margin-top: 20px; margin-bottom: 10px;">Fribbels E7 Hero Library</h1></a>
+
+<p id="intro" class="intro">
+  This app shows top builds globally per hero. Values of atk/hp/def are randomly modified by up to 2% for anonymity. Definitions of each column can be found on the <a href="https://github.com/fribbels/Fribbels-Epic-7-Optimizer#rating-filters">optimizer github page.</a>
+</p>
+<p>
+  Build score (bs) is an experimental measure for stat efficiency that accounts for main stat gear score and removes gs from overcapped crit.
+</p>
+
+<p>
+  Check out the Fribbels discord server for questions or more info! <a href="https://discord.gg/rDmB4Un7qg">https://discord.gg/rDmB4Un7qg</a>
+</p>
+
+<h2 style="margin-top: 20px; margin-bottom: 10px;">Search for a unit</h2>
+
+
+<select class="heroSelector" name="hero0" id="heroSelector0">
+  <option value=""></option>
+</select>
+
+<input type="button" value="Search" id="buildsSearchButton"></input>
+
+<div class="infoBanner">
+  <div class="selectedBuild" id="selectedBuild">
+    <div class="heroBannerContainer">
+      <img class="heroBanner" id="heroBanner" src=""></img>
+      <!-- <img class="heroBanner" id="heroBanner" src="https://www.e7vau.lt/static/datamine/2022/20220106/face/c1126_su.png"></img> -->
+    </div>
+
+    <div class="setWrapper">
+      <div class="setPreviewBefore" id="setBefore"></div>
+    </div>
+
+    <img class="heroArtifact" id="heroArtifact"></img>
+
+    <div class="statPreviewContainer gutterTop">
+      <div id="avgText">
+        Average
+      </div>
+      <div class="statPreviewRow">
+        <img src="./assets/statatkdark.png" class="statPreviewImg"></img>
+        <div class="statPreviewBefore" id="atkStatBefore"></div>
+      </div>
+
+      <div class="statPreviewRow">
+        <img src="./assets/statdefdark.png" class="statPreviewImg"></img>
+        <div class="statPreviewBefore" id="defStatBefore"></div>
+      </div>
+
+      <div class="statPreviewRow">
+        <img src="./assets/stathpdark.png" class="statPreviewImg"></img>
+        <div class="statPreviewBefore" id="hpStatBefore"></div>
+      </div>
+
+      <div class="statPreviewRow">
+        <img src="./assets/statspddark.png" class="statPreviewImg"></img>
+        <div class="statPreviewBefore" id="spdStatBefore"></div>
+      </div>
+
+      <div class="statPreviewRow">
+        <img src="./assets/statcrdark.png" class="statPreviewImg"></img>
+        <div class="statPreviewBefore" id="crStatBefore"></div>
+      </div>
+
+      <div class="statPreviewRow">
+        <img src="./assets/statcddark.png" class="statPreviewImg"></img>
+        <div class="statPreviewBefore" id="cdStatBefore"></div>
+      </div>
+
+      <div class="statPreviewRow">
+        <img src="./assets/stateffdark.png" class="statPreviewImg"></img>
+        <div class="statPreviewBefore" id="effStatBefore"></div>
+      </div>
+
+      <div class="statPreviewRow">
+        <img src="./assets/statresdark.png" class="statPreviewImg"></img>
+        <div class="statPreviewBefore" id="resStatBefore"></div>
+      </div>
+
+      <div class="statPreviewRow">
+        <img src="./assets/star.png" class="statPreviewImg"></img>
+        <div class="statPreviewBefore" id="gsStatBefore"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="setCombos gutterTop" id="setCombos"></div>
+
+  <div class="artifactCombos gutterTop" id="artifactCombos"></div>
+
+  <div class="gsStats gutterTop" id="gsStats"></div>
+</div>
+<div id="myGrid" class="ag-theme-balham-dark"></div>
+
+<a href="https://www.buymeacoffee.com/fribbels">
+<div class="coffeeContainer">
+  <img class="coffeeContainerImage" id="coffeeImage" src="coffee.png">
+</div>
+</a>
+
+<script src="tinycolor.js"></script>
+<script src="tinygradient.browser.min.js"></script>
+<script src="heroBuilds.js"></script>
+
+</body>
